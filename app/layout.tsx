@@ -108,9 +108,21 @@ export default function RootLayout({
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
+            // Default = the visitor's SAVED choice (read synchronously, before any Google tag loads),
+            // otherwise denied. Without this, returning visitors who already accepted had their first
+            // page_view sent as 'denied' and it never reached GA4.
+            var analyticsDefault = 'denied';
+            try {
+              var saved = JSON.parse(localStorage.getItem('guesshh_landing_consent') || 'null');
+              if (saved && saved.consent_given === true && saved.analytics === true) {
+                analyticsDefault = 'granted';
+              }
+            } catch (e) {}
             gtag('consent', 'default', {
-              analytics_storage: 'denied',
+              analytics_storage: analyticsDefault,
               ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
               wait_for_update: 500
             });
           `}
