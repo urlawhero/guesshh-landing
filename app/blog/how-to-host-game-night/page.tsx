@@ -1,6 +1,8 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowLeft } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
+import { SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/how-to-host-game-night" },
@@ -11,6 +13,34 @@ export const metadata: Metadata = {
 export default function BlogPostPage() {
     return (
         <div className="min-h-screen bg-background py-20 md:py-32">
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    headline: "How to Host the Perfect Game Night",
+                    description: "Learn the essential tips for hosting a successful game night, from choosing the right games to setting the mood.",
+                    url: `${SITE_URL}/blog/how-to-host-game-night`,
+                    mainEntityOfPage: `${SITE_URL}/blog/how-to-host-game-night`,
+                    datePublished: "2026-03-11",
+                    dateModified: "2026-03-11",
+                    inLanguage: "en",
+                    image: `${SITE_URL}/og-image.png`,
+                    author: { "@type": "Organization", name: "Guesshh", url: SITE_URL },
+                    publisher: { "@type": "Organization", name: "Guesshh", url: SITE_URL },
+                    about: { "@type": "WebApplication", name: "Guesshh", url: "https://play.guesshh.com" },
+                }}
+            />
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Guesshh", item: SITE_URL },
+                        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                        { "@type": "ListItem", position: 3, name: "How to Host the Perfect Game Night", item: `${SITE_URL}/blog/how-to-host-game-night` },
+                    ],
+                }}
+            />
             <div className="container mx-auto px-6">
                 <Link
                     href="/blog"

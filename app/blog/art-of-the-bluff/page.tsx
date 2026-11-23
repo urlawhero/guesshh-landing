@@ -1,6 +1,8 @@
 import Link from "next/link"
 import type { Metadata } from "next"
 import { ArrowLeft } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
+import { SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/art-of-the-bluff" },
@@ -11,6 +13,34 @@ export const metadata: Metadata = {
 export default function BlogPostPage() {
     return (
        <div className="min-h-screen bg-background py-20 md:py-32">
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BlogPosting",
+                    headline: "The Art of the Bluff: How to Win as the Spy",
+                    description: "Master the secrets behind becoming an unstoppable spy in Guesshh.",
+                    url: `${SITE_URL}/blog/art-of-the-bluff`,
+                    mainEntityOfPage: `${SITE_URL}/blog/art-of-the-bluff`,
+                    datePublished: "2026-03-05",
+                    dateModified: "2026-03-05",
+                    inLanguage: "en",
+                    image: `${SITE_URL}/og-image.png`,
+                    author: { "@type": "Organization", name: "Guesshh", url: SITE_URL },
+                    publisher: { "@type": "Organization", name: "Guesshh", url: SITE_URL },
+                    about: { "@type": "WebApplication", name: "Guesshh", url: "https://play.guesshh.com" },
+                }}
+            />
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Guesshh", item: SITE_URL },
+                        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                        { "@type": "ListItem", position: 3, name: "The Art of the Bluff", item: `${SITE_URL}/blog/art-of-the-bluff` },
+                    ],
+                }}
+            />
             <div className="container mx-auto px-6">
                 <Link href="/blog" className="mb-12 inline-flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
                     <ArrowLeft className="h-4 w-4" /> Back to Blog

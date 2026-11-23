@@ -2,6 +2,8 @@ import Link from "next/link"
 import Image from "next/image"
 import type { Metadata } from "next"
 import { ArrowLeft } from "lucide-react"
+import { JsonLd } from "@/components/json-ld"
+import { SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog" },
@@ -14,6 +16,7 @@ const posts = [
         title: "How to Host the Perfect Game Night",
         slug: "how-to-host-game-night",
         date: "March 11, 2026",
+        iso: "2026-03-11",
         excerpt: "Everything you need to know about organizing a memorable game night with friends.",
         image: "/og-image.png"
     },
@@ -21,6 +24,7 @@ const posts = [
         title: "The Art of the Bluff",
         slug: "art-of-the-bluff",
         date: "March 05, 2026",
+        iso: "2026-03-05",
         excerpt: "Master the secrets behind becoming an unstoppable spy in Guesshh.",
         image: "/og-image.png"
     }
@@ -29,8 +33,36 @@ const posts = [
 export default function BlogIndexPage() {
     return (
         <div className="min-h-screen bg-background py-20 md:py-32">
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "Blog",
+                    name: "Guesshh Blog",
+                    description: "The latest news, strategy guides, and party tips from the Guesshh team.",
+                    url: `${SITE_URL}/blog`,
+                    inLanguage: "en",
+                    publisher: { "@type": "Organization", name: "Guesshh", url: SITE_URL },
+                    blogPost: posts.map((post) => ({
+                        "@type": "BlogPosting",
+                        headline: post.title,
+                        url: `${SITE_URL}/blog/${post.slug}`,
+                        datePublished: post.iso,
+                        description: post.excerpt,
+                    })),
+                }}
+            />
+            <JsonLd
+                data={{
+                    "@context": "https://schema.org",
+                    "@type": "BreadcrumbList",
+                    itemListElement: [
+                        { "@type": "ListItem", position: 1, name: "Guesshh", item: SITE_URL },
+                        { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+                    ],
+                }}
+            />
             <div className="container mx-auto px-6">
-                
+
                 {/* Back Button */}
                 <Link
                     href="/"
