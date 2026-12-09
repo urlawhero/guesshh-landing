@@ -51,6 +51,25 @@ export function BlogTeaser() {
             </Link>
           ))}
         </div>
+
+        <div className="mt-10 rounded-2xl border border-white/10 bg-white/5 p-6">
+          <h3 className="mb-2 text-xl font-bold text-foreground">Planning a bigger night?</h3>
+          <p className="text-zinc-400">
+            Guesshh works for 3 to 25 players, but it is not the only game in a good evening. Browse our{" "}
+            <Link href="/party-games-for-groups" className="font-semibold text-primary hover:underline">
+              party games for groups
+            </Link>{" "}
+            sorted by group size, find quick browser picks in{" "}
+            <Link href="/io-games-to-play-with-friends" className="font-semibold text-primary hover:underline">
+              .io games to play with friends
+            </Link>
+            , or follow our step-by-step guide on{" "}
+            <Link href="/blog/how-to-host-game-night" className="font-semibold text-primary hover:underline">
+              how to host a game night
+            </Link>
+            .
+          </p>
+        </div>
       </div>
     </section>
   )

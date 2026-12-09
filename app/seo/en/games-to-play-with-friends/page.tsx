@@ -70,12 +70,18 @@ export default function GamesWithFriendsPage() {
     >
       <JsonLd data={itemList} />
 
-      <h2>Why Browser Games Are the Best Choice for Game Night</h2>
+      <h2>A Game for Every Kind of Friend Group</h2>
       <p>
-        When friends get together, whether in the same living room or on a Discord call, the last thing anyone wants is
-        20 minutes of app downloads and forgotten passwords. The best online games to play with friends are frictionless:
-        one person shares a link or a code, and everyone is playing within a minute. Every game below is either free,
-        runs in a browser, or lets guests join without installing anything. We have noted where that is not the case.
+        Every friend group plays differently. Some want to argue about who is lying, some want to draw badly and laugh,
+        and some want a proper board game that lasts all evening. This list covers all of those: social deduction,
+        drawing, word, party-pack and board games, for a hangout in the same room or a call across different cities.
+        Every game below is either free, runs in a browser, or lets guests join without installing anything. We have
+        noted where that is not the case.
+      </p>
+      <p>
+        Only after quick, instant browser games with .io in the name, such as skribbl.io, Bonk.io or Krunker.io? We
+        keep a separate list of <a href="/io-games-to-play-with-friends">.io games to play with friends</a>, with notes
+        on private rooms and team modes.
       </p>
       <p>
         We built Guesshh ourselves, so it is first on the list. We have tried to describe the other nine fairly. Free
@@ -305,6 +311,29 @@ export default function GamesWithFriendsPage() {
           party games allow.
         </li>
       </ul>
+
+      <h2>Games to Play With Friends by Situation</h2>
+      <ul>
+        <li>
+          <strong>Same room, everyone has a phone:</strong> Guesshh, Jackbox or Gartic Phone. Phones become the
+          controllers and nobody has to crowd around one screen.
+        </li>
+        <li>
+          <strong>On a video call:</strong> Guesshh with the Description Phase, skribbl.io or Codenames. Each player
+          only needs a browser tab.
+        </li>
+        <li>
+          <strong>A long evening:</strong> Secret Hitler, Werewolf or a few rounds on Board Game Arena.
+        </li>
+        <li>
+          <strong>A big birthday or house party:</strong> see our{" "}
+          <a href="/party-games-for-groups">party games for groups of 3 to 25 players</a>.
+        </li>
+      </ul>
+      <p>
+        Planning the night yourself? Our guide on <a href="/blog/how-to-host-game-night">how to host a game night</a>{" "}
+        covers the guest list, the running order and hosting online.
+      </p>
 
       <h2>How to Pick the Right Game</h2>
       <p>

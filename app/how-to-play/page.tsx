@@ -119,6 +119,15 @@ export default function HowToPlayPage() {
         <li><strong>Categories:</strong> Choose from Food &amp; Drinks, Movies &amp; TV, Places &amp; Travel, and more - or pick Random.</li>
       </ul>
 
+      <h2>Playing at a Party or Game Night</h2>
+      <p>
+        Guesshh is quick to explain, so it makes a good opener for a longer evening. Our guide on{" "}
+        <a href="/blog/how-to-host-game-night">how to host a game night</a> suggests a running order, and our list of{" "}
+        <a href="/party-games-for-groups">party games for groups</a> has ideas for what to play next. If your friends
+        are online, mix in a few <a href="/io-games-to-play-with-friends">.io games to play with friends</a> between spy
+        rounds.
+      </p>
+
       <h2>Ready to Play?</h2>
       <p>
         No account, no download, no setup required. Just open your browser and start playing instantly

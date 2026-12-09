@@ -85,8 +85,9 @@ export default function GamesLikeSpyfallPage() {
       <p>
         In Spyfall, everyone except one player knows the location, and the spy has to work it out from the questions
         people ask. Games in the same family share a hidden role, a discussion where players try to prove they are in the
-        know, and a vote at the end. Below are eight that fit, with notes on how each differs. If you want a direct
-        comparison with Guesshh, read our <a href="/seo/en/spyfall-alternative">Spyfall alternative guide</a>.
+        know, and a vote at the end. Below are eight that fit, with notes on how each differs. If you have already decided
+        you want Spyfall itself, just without the cards or an app, read about{" "}
+        <a href="/seo/en/spyfall-alternative">Guesshh as a direct Spyfall replacement</a> instead.
       </p>
 
       <h2>8 Games Like Spyfall</h2>
@@ -101,6 +102,11 @@ export default function GamesLikeSpyfallPage() {
           Try it free
         </a>
         .
+      </p>
+
+      <p>
+        Coming from Spyfall? Our page on <a href="/seo/en/spyfall-alternative">switching from Spyfall to Guesshh</a>{" "}
+        maps each Spyfall rule to its Guesshh equivalent and suggests settings for your first game.
       </p>
 
       <h3>2. The Chameleon</h3>
@@ -162,6 +168,11 @@ export default function GamesLikeSpyfallPage() {
           <strong>You want a long, strategic evening:</strong> Secret Hitler or Werewolf.
         </li>
       </ul>
+      <p>
+        Not set on a spy game? Our <a href="/party-games-for-groups">party games for groups</a> list covers drawing,
+        word and team games sorted by group size, and{" "}
+        <a href="/blog/how-to-host-game-night">how to host a game night</a> helps you plan the rest of the evening.
+      </p>
     </SeoPageLayout>
   )
 }

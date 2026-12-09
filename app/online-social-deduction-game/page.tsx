@@ -50,6 +50,18 @@ const faqs = [
     q: "Can we play remotely on Zoom or Discord?",
     a: "Yes. Turn on the Description Phase so every player types a clue, then discuss and vote while on a call.",
   },
+  {
+    q: "What are the best social deduction games online?",
+    a: "Guesshh, browser versions of Werewolf, Mafia and Secret Hitler, fan-made Spyfall sites and Among Us are the best-known options. They differ in length, player count and whether you need to install anything, so pick by group size and how long you want to play.",
+  },
+  {
+    q: "Can I play an online multiplayer social deduction game on my phone?",
+    a: "Yes. Guesshh is built for phones and runs in Safari or Chrome. Each player joins the room on their own device, and you can add it to your home screen as a web app if you like.",
+  },
+  {
+    q: "Can I play with people I do not know?",
+    a: "Guesshh rooms are joined with a code, so you play with whoever you share it with. Many groups post the code in a Discord server or community chat and play over voice.",
+  },
 ]
 
 export default function OnlineSocialDeductionGamePage() {
@@ -111,6 +123,90 @@ export default function OnlineSocialDeductionGamePage() {
           <strong>No download, no account:</strong> works on iPhone, Android and desktop browsers.
         </li>
       </ul>
+
+      <h2>Social Deduction Games Online Compared</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Hidden roles</th>
+            <th>Needs a narrator?</th>
+            <th>Install</th>
+            <th>Typical length</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Guesshh</td>
+            <td>Innocents and one or more spies</td>
+            <td>No, the game runs it</td>
+            <td>None, browser</td>
+            <td>A few minutes per round</td>
+          </tr>
+          <tr>
+            <td>Werewolf / Mafia (browser versions)</td>
+            <td>Villagers, wolves or mafia, special roles</td>
+            <td>Usually, some versions automate it</td>
+            <td>Varies</td>
+            <td>Long</td>
+          </tr>
+          <tr>
+            <td>Secret Hitler (browser versions)</td>
+            <td>Liberals and a hidden fascist team</td>
+            <td>No</td>
+            <td>None for web versions</td>
+            <td>Long</td>
+          </tr>
+          <tr>
+            <td>Spyfall (fan web versions)</td>
+            <td>Players and one spy</td>
+            <td>No</td>
+            <td>None</td>
+            <td>Short</td>
+          </tr>
+          <tr>
+            <td>Among Us</td>
+            <td>Crewmates and impostors</td>
+            <td>No</td>
+            <td>App or game install</td>
+            <td>Medium</td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        For notes on each of these and a few tabletop picks, see our list of{" "}
+        <a href="/games-like-spyfall">games like Spyfall</a>. If you specifically want the impostor format, read about
+        the <a href="/impostor-game-online">impostor game you can play online</a>.
+      </p>
+
+      <h2>Playing Online Multiplayer Social Deduction on a Call</h2>
+      <p>
+        Hidden-role games depend on conversation, so the call matters as much as the game. A few habits make online
+        rounds feel as tense as sitting around a table:
+      </p>
+      <ol>
+        <li>Get everyone on the same voice or video call before you create the room.</li>
+        <li>Turn on the Description Phase so every player types a clue first. It stops people copying each other.</li>
+        <li>Go around in a fixed order when reading clues aloud so nobody is talked over.</li>
+        <li>Use the timer. A 3 to 5 minute discussion keeps rounds tight on a call.</li>
+        <li>Keep cameras on if you can. Reading faces is half the fun.</li>
+      </ol>
+
+      <h2>Friends, Communities and Strangers</h2>
+      <p>
+        Every Guesshh game takes place in a room that players join with a 6-letter code or QR code, so the host decides
+        who plays. That suits a fixed group of friends, a Discord server running a game night, or a meetup where you
+        show the QR code on a screen. When the group is new to each other, start with one spy and an easy category so
+        everyone learns the rhythm before the bluffing gets serious.
+      </p>
+
+      <h2>Hosting a Social Deduction Night</h2>
+      <p>
+        Social deduction games are a good anchor for a longer evening: start with a quick warm-up, play a few spy
+        rounds while energy is high, then finish with something lighter. Our guide on{" "}
+        <a href="/blog/how-to-host-game-night">how to host a game night</a> covers planning, and our{" "}
+        <a href="/party-games-for-groups">party games for groups</a> list has ideas for the rest of the night.
+      </p>
 
       <h2>Tips for Your First Game</h2>
       <ul>

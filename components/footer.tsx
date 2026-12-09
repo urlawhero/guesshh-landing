@@ -15,6 +15,8 @@ const siteLinks = [
   { label: "Games Like Spyfall", href: "/games-like-spyfall" },
   { label: "Impostor Game Online", href: "/impostor-game-online" },
   { label: "How to Play", href: "/how-to-play" },
+  { label: "Party Games for Groups", href: "/party-games-for-groups" },
+  { label: "IO Games to Play With Friends", href: "/io-games-to-play-with-friends" },
   { label: "Blog", href: "/blog" },
   { label: "How to Host a Game Night", href: "/blog/how-to-host-game-night" },
   { label: "The Art of the Bluff", href: "/blog/art-of-the-bluff" },
