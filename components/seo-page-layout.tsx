@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { PlayLink } from "@/components/play-link"
 
 interface SeoPageLayoutProps {
   title: string
@@ -23,14 +24,14 @@ export function SeoPageLayout({ title, description, children }: SeoPageLayoutPro
               className="h-8 w-auto"
             />
           </Link>
-          <Link
-            href="https://play.guesshh.com"
+          <PlayLink
+            placement="header"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90"
           >
             Play Free
-          </Link>
+          </PlayLink>
         </div>
       </header>
 

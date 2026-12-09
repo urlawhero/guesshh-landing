@@ -4,9 +4,11 @@ import Link from "next/link"
 import Image from "next/image"
 import { motion, useScroll, useTransform } from "framer-motion"
 import { useRef } from "react"
+import { usePlayUrl } from "@/components/play-link"
 
 export function Hero() {
   const containerRef = useRef<HTMLElement>(null)
+  const playHref = usePlayUrl("hero")
   
   // Track scroll progress within the Hero section
   const { scrollYProgress } = useScroll({
@@ -50,7 +52,7 @@ export function Hero() {
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
               <Link
-                href="https://play.guesshh.com"
+                href={playHref}
                 className="w-full sm:w-auto inline-flex h-14 items-center justify-center rounded-full bg-[#4ade80] px-8 text-base font-bold text-[#050816] shadow-[0_0_28px_rgba(74,222,128,0.35)] transition-transform hover:scale-105"
               >
                 Play Now - It's Free →

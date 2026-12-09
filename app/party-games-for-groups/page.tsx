@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { SeoPageLayout } from "@/components/seo-page-layout"
 import { JsonLd } from "@/components/json-ld"
+import { playUrl } from "@/lib/play-link"
 
 export const metadata: Metadata = {
   title: "Party Games for Groups: Free Online Group Games",
@@ -81,7 +82,7 @@ export default function PartyGamesForGroupsPage() {
       <p>
         Works for any group size from 3 to 25. One player is the spy - they don&apos;t know the secret
         word. Everyone else knows it. Ask questions, catch the spy, win the round. No cards, no app store,
-        just open <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">play.guesshh.com</a> and share a QR code.
+        just open <a href={playUrl("/party-games-for-groups", "inline")} target="_blank" rel="noopener noreferrer">play.guesshh.com</a> and share a QR code.
       </p>
 
       <h3>Codenames</h3>
@@ -277,7 +278,7 @@ export default function PartyGamesForGroupsPage() {
         seconds, Guesshh is your answer.
       </p>
       <p>
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/party-games-for-groups", "cta")} target="_blank" rel="noopener noreferrer">
           Create a free room and play with your group now &rarr;
         </a>
       </p>

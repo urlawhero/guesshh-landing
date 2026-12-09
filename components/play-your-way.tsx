@@ -2,9 +2,11 @@
 
 import { useState } from "react"
 import { Apple, Smartphone, Monitor, ChevronDown } from "lucide-react"
+import { usePlayUrl } from "@/components/play-link"
 
 export function PlayYourWay() {
   const [iosOpen, setIosOpen] = useState(false)
+  const playHref = usePlayUrl("play-your-way")
   const [androidOpen, setAndroidOpen] = useState(false)
 
   return (
@@ -134,7 +136,7 @@ export function PlayYourWay() {
                 <p className="text-sm text-zinc-400 mt-0.5">
                 Visit{" "}
                 <a 
-                  href="https://play.guesshh.com" 
+                  href={playHref}
                   target="_blank"
                   className="font-bold text-[#4ade80] hover:underline"
                 >
