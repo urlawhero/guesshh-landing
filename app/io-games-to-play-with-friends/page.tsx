@@ -25,7 +25,7 @@ const faqs = [
   },
   {
     q: "Which multiplayer .io games have private rooms?",
-    a: "skribbl.io lets you create a private room and share the link. Bonk.io and Krunker.io let you host custom games, and Agar.io has had a party option. Menus change, so check the current version. Guesshh rooms are always private: only people with the 6-letter code or QR code can join.",
+    a: "skribbl.io lets you create a private room and share the link. Bonk.io and Krunker.io let you host custom games, and Agar.io has had a party option. Menus change, so check the current version. In Guesshh, players join a room with the 6-letter code or QR code that the host shares.",
   },
   {
     q: "Are there team .io games to play with friends?",
@@ -198,7 +198,7 @@ export default function IoGamesPage() {
         If your group prefers working together to fighting each other, look for team modes. Diep.io and Agar.io have
         offered them, and custom rooms in games such as Bonk.io can be split into teams. A hidden-role game works as a
         team game too: in Guesshh the innocents share the secret word and have to cooperate to catch the spy, while the
-        spy plays alone. Larger rooms can have more than one spy, so the spies become a hidden team of their own.
+        spy plays alone. Larger rooms can have more than one spy, which gives the innocents more liars to find.
       </p>
 
       <h2>Which Fun .io Game Should You Pick?</h2>

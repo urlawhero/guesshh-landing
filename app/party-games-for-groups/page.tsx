@@ -221,8 +221,8 @@ export default function PartyGamesForGroupsPage() {
       <h2>Games for Groups by Occasion</h2>
       <h3>House Party</h3>
       <p>
-        You need something people can join mid-conversation. A spy game like Guesshh works because new arrivals can
-        join the next round with the room code. If you are hosting, our guide on{" "}
+        You need something people can join mid-conversation. A spy game like Guesshh works because rounds are short, so
+        latecomers never wait long to play. If you are hosting, our guide on{" "}
         <a href="/blog/how-to-host-game-night">how to host a game night</a> covers the guest list, snacks and pacing.
       </p>
       <h3>Family Gathering</h3>

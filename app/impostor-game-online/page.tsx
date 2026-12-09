@@ -142,7 +142,7 @@ export default function ImpostorGameOnlinePage() {
       <p>
         You can play complete games of Guesshh for free, with no account and no download. The optional
         Premium plan adds a larger word library of more than 1,000 words for groups that play often and want more
-        variety. Nothing about the impostor rules changes between free and Premium.
+        variety.
       </p>
 
       <h2>Playing With Friends, Communities or Strangers</h2>
