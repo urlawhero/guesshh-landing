@@ -25,9 +25,9 @@ function readStored(): UtmSet {
  *    to the original campaign. The incoming set is kept in sessionStorage (this tab/visit only), so
  *    an old campaign does not hijack later organic visits.
  *
- * 2. Analytics. Pushes a `play_cta_click` dataLayer event (page_path, cta_placement, cta_campaign,
- *    link_url) for GTM. GTM's own Link Click trigger still sends the GA4 `play_button_click` event;
- *    this push sends nothing by itself and sets no cookie. GA4 still obeys Consent Mode.
+ * 2. Analytics. Sends a GA4 `play_cta_click` event through gtag (page_path, cta_placement,
+ *    cta_campaign, link_url), which is the key event for Play clicks. GTM's own Link Click trigger
+ *    still sends a parameter-less `play_button_click`. Sets no cookie; GA4 still obeys Consent Mode.
  *
  * Stores only campaign tags, no personal data, and no analytics cookie.
  */
@@ -80,15 +80,25 @@ export function UtmLinkTagger() {
 
       // Left click or middle click (open in new tab) only; a right click just opens the menu.
       if (event.button !== 0 && event.button !== 1) return
-      const w = window as Window & { dataLayer?: unknown[] }
-      w.dataLayer = w.dataLayer || []
-      w.dataLayer.push({
-        event: "play_cta_click",
+      // Sent as a GA4 event through the Google tag (gtag), not through GTM, because the GTM
+      // container cannot be edited. GA4 custom dimensions: cta_placement, cta_campaign.
+      const w = window as Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void }
+      const params = {
+        send_to: "G-MFDCQ8G654",
         page_path: window.location.pathname,
         cta_placement: placement,
         cta_campaign: landingCampaign,
         link_url: url.toString(),
-      })
+      }
+      if (typeof w.gtag !== "function") {
+        // gtag.js only reads Arguments objects from dataLayer, never arrays.
+        w.dataLayer = w.dataLayer || []
+        w.gtag = function gtag() {
+          // eslint-disable-next-line prefer-rest-params
+          w.dataLayer!.push(arguments)
+        }
+      }
+      w.gtag("event", "play_cta_click", params)
     }
 
     document.addEventListener("click", onClick, true)
