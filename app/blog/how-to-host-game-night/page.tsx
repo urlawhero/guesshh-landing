@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { ArrowLeft } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { SITE_URL } from "@/lib/seo"
+import { playUrl } from "@/lib/play-link"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/how-to-host-game-night" },
@@ -107,7 +108,7 @@ export default function BlogPostPage() {
                         Start a free Guesshh room now and invite your friends instantly. No account required.
                     </p>
                     <Link
-                        href="https://play.guesshh.com"
+                        href={playUrl("/blog/how-to-host-game-night", "cta")}
                         className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-[#050816] transition-transform hover:scale-105 active:scale-95"
                     >
                         Start Playing Free

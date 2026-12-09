@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { usePlayUrl } from "@/components/play-link"
 import Image from "next/image"
 import { Menu, X } from "lucide-react"
 
@@ -14,6 +15,8 @@ const navLinks = [
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const playHref = usePlayUrl("nav")
+  const playHrefMobile = usePlayUrl("nav-mobile")
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-lg">
@@ -61,7 +64,7 @@ export function Navbar() {
 
         {/* Desktop Play Button */}
         <a
-          href="https://play.guesshh.com"
+          href={playHref}
           className="hidden rounded-full bg-primary px-6 py-2.5 text-sm font-bold text-[#050816] transition-transform hover:scale-105 md:inline-block shadow-[0_0_15px_rgba(74,222,128,0.2)]"
         >
           Play Now
@@ -94,7 +97,7 @@ export function Navbar() {
             ))}
             <li className="mt-4 border-t border-white/5 pt-6">
               <a
-                href="https://play.guesshh.com"
+                href={playHrefMobile}
                 className="flex w-full items-center justify-center rounded-full bg-primary px-5 py-4 text-center text-base font-bold text-[#050816] transition-transform active:scale-95"
               >
                 Play Now - It's Free

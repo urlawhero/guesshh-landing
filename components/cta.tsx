@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react"
+import { playUrl } from "@/lib/play-link"
 
 export function CTA() {
   return (
@@ -31,7 +32,7 @@ export function CTA() {
             download - just pure social deduction chaos.
           </p>
           <a
-            href="https://play.guesshh.com"
+            href={playUrl("/", "cta")}
             className="group mt-8 inline-flex items-center gap-2 rounded-xl bg-primary px-8 py-4 text-base font-bold text-primary-foreground transition-all hover:scale-105 hover:opacity-90"
           >
             Start Playing Now

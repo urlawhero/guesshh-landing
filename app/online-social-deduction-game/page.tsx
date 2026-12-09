@@ -1,5 +1,6 @@
 import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
+import { playUrl } from "@/lib/play-link"
 
 const PATH = "/online-social-deduction-game"
 
@@ -103,7 +104,7 @@ export default function OnlineSocialDeductionGamePage() {
 
       <h2>Ready to Play?</h2>
       <p>
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/online-social-deduction-game", "cta")} target="_blank" rel="noopener noreferrer">
           Create a free room and find the spy &rarr;
         </a>
       </p>

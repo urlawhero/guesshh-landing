@@ -1,5 +1,6 @@
 import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
+import { playUrl } from "@/lib/play-link"
 
 const PATH = "/impostor-game-online"
 
@@ -117,7 +118,7 @@ export default function ImpostorGameOnlinePage() {
       </ul>
 
       <p>
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/impostor-game-online", "cta")} target="_blank" rel="noopener noreferrer">
           Start a free game now &rarr;
         </a>
       </p>

@@ -1,5 +1,6 @@
 import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
+import { playUrl } from "@/lib/play-link"
 
 const PATH = "/io-games-to-play-with-friends"
 
@@ -70,7 +71,7 @@ export default function IoGamesPage() {
         If your friends like talking more than clicking, try a spy game. One player creates a room, shares a 6-letter
         code, and everyone joins from a browser. Everyone but the spy knows the word. You ask questions, bluff and vote.
         It supports 3 to 25 players, so it is an easy pick when the group is too big for most other games.{" "}
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/io-games-to-play-with-friends", "inline")} target="_blank" rel="noopener noreferrer">
           Play free
         </a>
         .

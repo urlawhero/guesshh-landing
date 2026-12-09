@@ -2,6 +2,7 @@ import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
 import { JsonLd } from "@/components/json-ld"
 import { localeAlternates } from "@/lib/seo"
+import { playUrl } from "@/lib/play-link"
 
 const PATH = "/seo/en/games-to-play-with-friends"
 
@@ -180,7 +181,7 @@ export default function GamesWithFriendsPage() {
         <strong>Best for:</strong> groups of 4-25 who like talking, bluffing and arguing.
         <br />
         <strong>Cost:</strong> free, with optional Premium word packs.{" "}
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/seo/en/games-to-play-with-friends", "inline")} target="_blank" rel="noopener noreferrer">
           Play Guesshh free
         </a>
       </p>

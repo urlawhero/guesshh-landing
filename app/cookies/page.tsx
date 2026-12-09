@@ -3,6 +3,7 @@
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
 import { useCookieConsent } from "@/hooks/useCookieConsent"
+import { playUrl } from "@/lib/play-link"
 
 const SectionHeading = ({ id, children }: { id: string; children: React.ReactNode }) => (
   <h2 id={id} className="mb-3 scroll-mt-24 text-lg font-bold text-[#22c55e]">
@@ -86,7 +87,7 @@ export default function CookiesPage() {
                 guesshh.com
               </a>{" "}
               and{" "}
-              <a href="https://play.guesshh.com" className="text-[#22c55e] hover:underline">
+              <a href={playUrl("/cookies", "inline")} className="text-[#22c55e] hover:underline">
                 play.guesshh.com
               </a>
               .
@@ -533,7 +534,7 @@ export default function CookiesPage() {
             <ol className="list-decimal space-y-1 pl-5">
               <li>
                 Open{" "}
-                <a href="https://play.guesshh.com" className="text-[#22c55e] hover:underline">
+                <a href={playUrl("/cookies", "inline")} className="text-[#22c55e] hover:underline">
                   play.guesshh.com
                 </a>{" "}
                 in your browser.

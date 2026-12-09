@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowLeft } from "lucide-react"
+import { playUrl } from "@/lib/play-link"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/terms" },
@@ -78,7 +79,7 @@ export default function TermsPage() {
           <p>
             Welcome to Guesshh. These Terms of Service (&ldquo;Terms&rdquo;) govern your use of
             the Guesshh social deduction party game, available at{" "}
-            <a href="https://play.guesshh.com" className="text-[#22c55e] hover:underline">
+            <a href={playUrl("/terms", "inline")} className="text-[#22c55e] hover:underline">
               play.guesshh.com
             </a>{" "}
             and on Google Play (&ldquo;the Service&rdquo;). Please read these Terms carefully.
@@ -116,7 +117,7 @@ export default function TermsPage() {
               <li>
                 A <span className="font-medium text-white">Progressive Web App (PWA)</span>{" "}
                 accessible in any modern browser at{" "}
-                <a href="https://play.guesshh.com" className="text-[#22c55e] hover:underline">
+                <a href={playUrl("/terms", "inline")} className="text-[#22c55e] hover:underline">
                   play.guesshh.com
                 </a>{" "}
                 - no download required.
@@ -261,7 +262,7 @@ export default function TermsPage() {
                 Stripe
               </a>{" "}
               at{" "}
-              <a href="https://play.guesshh.com" className="text-[#22c55e] hover:underline">
+              <a href={playUrl("/terms", "inline")} className="text-[#22c55e] hover:underline">
                 play.guesshh.com
               </a>
               . Guesshh does not use Google Play Billing.

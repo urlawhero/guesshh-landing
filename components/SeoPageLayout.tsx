@@ -3,6 +3,7 @@ import Link from "next/link"
 import { ArrowLeft, Smartphone, Users, Zap } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 import { SITE_URL } from "@/lib/seo"
+import { PlayLink } from "@/components/play-link"
 
 export interface SeoFaq {
   q: string
@@ -40,9 +41,6 @@ export default function SeoPageLayout({
   related,
 }: SeoPageLayoutProps) {
   
-  // Dynamically generate the URL based on the lang prop
-  const playUrl = lang ? `https://play.guesshh.com/?lang=${lang}` : "https://play.guesshh.com"
-
   return (
     <div className="min-h-screen bg-[#050816] text-white selection:bg-primary/30">
       {path && (
@@ -104,12 +102,14 @@ export default function SeoPageLayout({
               {subtitle}
             </p>
           )}
-          <Link
-            href={playUrl}
+          <PlayLink
+            placement="hero"
+            path={path}
+            lang={lang}
             className="inline-flex h-12 items-center justify-center rounded-full bg-primary px-8 text-base font-bold text-[#050816] transition-transform hover:scale-105 active:scale-95"
           >
             {playButtonText}
-          </Link>
+          </PlayLink>
         </div>
       </section>
 

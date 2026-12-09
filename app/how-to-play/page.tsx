@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { SeoPageLayout } from "@/components/seo-page-layout"
 import { JsonLd } from "@/components/json-ld"
+import { playUrl } from "@/lib/play-link"
 
 export const metadata: Metadata = {
   title: "How to Play Guesshh",
@@ -48,7 +49,7 @@ export default function HowToPlayPage() {
       <h2>Setting Up a Game</h2>
       <h3>Online Multiplayer (Recommended)</h3>
       <ol>
-        <li>Go to <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">play.guesshh.com</a> and tap <strong>Create</strong>.</li>
+        <li>Go to <a href={playUrl("/how-to-play", "inline")} target="_blank" rel="noopener noreferrer">play.guesshh.com</a> and tap <strong>Create</strong>.</li>
         <li>Share the room code or QR code with your friends - they tap <strong>Join</strong> and enter the code.</li>
         <li>Once everyone has joined, the host selects a category and taps <strong>Start Game</strong>.</li>
         <li>Each player privately views their role on their own device.</li>
@@ -125,7 +126,7 @@ export default function HowToPlayPage() {
         with friends anywhere in the world.
       </p>
       <p>
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/how-to-play", "cta")} target="_blank" rel="noopener noreferrer">
           Start your first game now &rarr;
         </a>
       </p>

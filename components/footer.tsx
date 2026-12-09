@@ -3,12 +3,14 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useCookieConsent } from "@/hooks/useCookieConsent"
+import { usePlayUrl } from "@/components/play-link"
+import { PLAY_ORIGIN } from "@/lib/play-link"
 
 const siteLinks = [
   { label: "How It Works", href: "/#how-it-works" },
   { label: "Features", href: "/#features" },
   { label: "FAQ", href: "/#faq" },
-  { label: "Play", href: "https://play.guesshh.com" },
+  { label: "Play", href: PLAY_ORIGIN },
   { label: "Games to Play With Friends", href: "/seo/en/games-to-play-with-friends" },
   { label: "Spyfall Alternative", href: "/seo/en/spyfall-alternative" },
   { label: "Online Social Deduction Game", href: "/online-social-deduction-game" },
@@ -28,6 +30,8 @@ const legalLinks = [
 
 export function Footer() {
   const { openPreferences } = useCookieConsent()
+  const playHref = usePlayUrl("footer")
+  const navLinks = siteLinks.map((link) => (link.href === PLAY_ORIGIN ? { ...link, href: playHref } : link))
 
   return (
     <footer className="border-t-2 border-green-400/30 bg-background px-6 py-16">
@@ -46,7 +50,7 @@ export function Footer() {
               needed — just gather your friends and play.
             </p>
             <nav className="flex flex-col gap-3">
-              {siteLinks.map((link) => (
+              {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
@@ -143,7 +147,7 @@ export function Footer() {
           </p>
 
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {siteLinks.map((link) => (
+            {navLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}

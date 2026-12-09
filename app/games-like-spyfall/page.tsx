@@ -1,6 +1,7 @@
 import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
 import { JsonLd } from "@/components/json-ld"
+import { playUrl } from "@/lib/play-link"
 
 const PATH = "/games-like-spyfall"
 
@@ -78,7 +79,7 @@ export default function GamesLikeSpyfallPage() {
         6-letter code, and the whole group except the spy sees the same word. It runs in a browser, supports 3 to 25
         players, offers multiple spies for big rooms, and has a Description Phase for calls. It is free, with optional
         Premium word packs.{" "}
-        <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
+        <a href={playUrl("/games-like-spyfall", "inline")} target="_blank" rel="noopener noreferrer">
           Try it free
         </a>
         .
