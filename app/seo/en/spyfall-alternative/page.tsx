@@ -46,11 +46,11 @@ export default function SpyfallAlternativePage() {
                 { label: "How to Play Guesshh", href: "/how-to-play" },
             ]}
         >
-            <h2>Why We Love Social Deduction Games</h2>
-            <p>There is nothing quite like the tension of a good social deduction game. The accusations, the bluffing, and the sudden realization that your best friend has been lying to your face for the last ten minutes. Games like Spyfall pioneered this genre for party game nights, but they often come with a frustrating hurdle: getting everyone to download an app.</p>
+            <h2>Guesshh Is Spyfall, Rebuilt for the Browser</h2>
+            <p>This page is for groups that already love Spyfall and want to keep playing it without the cards or an app. If you would rather compare several different games first, our <a href="/games-like-spyfall">list of games like Spyfall</a> covers eight options. Here we focus on one: Guesshh as a direct Spyfall replacement, and what changes when you switch.</p>
 
-            <h2>The Problem with Most Party Game Apps</h2>
-            <p>You’re at a cafe, a bar, or hosting a game night at home. You want to start a game quickly, but half the group has to clear space on their phones, someone forgot their Apple ID password, and another person has an Android device that isn't supported. The momentum of the night dies before the game even begins.</p>
+            <h2>Why Groups Replace Spyfall</h2>
+            <p>You’re at a cafe, a bar, or hosting a game night at home. You want to start a game quickly, but the deck is at someone else’s house, half the group has to clear space on their phones for an app, and another person has an Android device that isn't supported. The momentum of the night dies before the game even begins.</p>
 
             <h2>Enter Guesshh: The Frictionless Spyfall Alternative</h2>
             <p>Guesshh was built specifically to solve this problem. It takes the core, thrilling mechanics of finding a hidden spy and puts it directly in your mobile browser. Here is why groups are making the switch:</p>
@@ -77,10 +77,44 @@ export default function SpyfallAlternativePage() {
               </tbody>
             </table>
 
+            <h2>From Spyfall to Guesshh: What Carries Over</h2>
+            <p>Almost everything your group knows from Spyfall still applies. The main differences are what the secret is and who runs the game.</p>
+            <table>
+              <thead>
+                <tr><th>In Spyfall</th><th>In Guesshh</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Everyone but the spy sees the location</td><td>Everyone but the spy sees the secret word</td></tr>
+                <tr><td>Locations from one deck</td><td>Words from categories the host picks, such as Food &amp; Drinks or Places &amp; Travel</td></tr>
+                <tr><td>Players ask each other questions</td><td>Players ask each other questions, or type clues in the Description Phase</td></tr>
+                <tr><td>Someone keeps time</td><td>The game runs a discussion timer of 1 to 10 minutes</td></tr>
+                <tr><td>The group sorts out the accusation</td><td>Everyone votes at the same time and the game counts the votes</td></tr>
+                <tr><td>The spy tries to name the location</td><td>A caught spy gets one final guess at the word to steal the win</td></tr>
+                <tr><td>One spy</td><td>One or more spies, chosen by the host</td></tr>
+              </tbody>
+            </table>
+
+            <h2>Running Your Spyfall Group’s First Guesshh Game</h2>
+            <ol>
+              <li>The host opens Guesshh in a browser and creates a room.</li>
+              <li>Everyone joins with the 6-letter code or by scanning the QR code. No account is needed.</li>
+              <li>Pick <strong>Places &amp; Travel</strong> as the category for the first round. It feels closest to Spyfall’s locations.</li>
+              <li>Start with one spy and a 5 minute timer, then adjust once everyone has the hang of it.</li>
+              <li>After a couple of rounds, try other categories, a second spy for bigger groups, or Easy Mode (the spy sees a hint) for new players.</li>
+            </ol>
+
+            <h2>Tips for Spyfall Veterans</h2>
+            <ul>
+              <li><strong>Words are broader than locations.</strong> A word can be an object, a food or a film, so ask questions that work across many kinds of things.</li>
+              <li><strong>The final guess matters more.</strong> Because a caught spy can still win by naming the word, innocents need to be careful not to give it away while hunting.</li>
+              <li><strong>Use the Description Phase on calls.</strong> Typed clues replace the first round of questions and stop people echoing each other.</li>
+              <li><strong>Scale up.</strong> Spyfall groups usually stay small. Guesshh fits up to 25 players, so invite the people who used to watch.</li>
+            </ul>
+
             <h3>How it Works</h3>
             <p>If you've played Spyfall, you already know how to play Guesshh. Everyone in the room receives a secret word on their screen—except the Spy. Players take turns asking each other clever questions. Your goal is to prove you know the word without making it so obvious that the Spy figures it out. After the discussion, everyone votes. If the Spy is caught, they get one final chance to guess the secret word to steal the win.</p>
 
-            <p>No downloads. No accounts. Just pure social deduction. Want more options? See our list of <a href="/games-like-spyfall">games like Spyfall</a>.</p>
+            <p>No downloads. No accounts. Just pure social deduction. Still deciding between different games? Our <a href="/games-like-spyfall">games like Spyfall</a> list compares Guesshh with The Chameleon, Insider, Werewolf and more. Planning a full evening around it? Read <a href="/blog/how-to-host-game-night">how to host a game night</a>.</p>
 
         </SeoPageLayout>
     )

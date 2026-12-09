@@ -58,6 +58,7 @@ export default function BlogPostPage() {
                     <p>Don't be too quiet, or people will suspect you. Don't be too loud, or you'll draw attention. Agree with the general consensus early on. If someone makes a vague statement about the word, nod and say, "Exactly, that's what I was thinking."</p>
                     <h2>3. The Final Guess is Your Safety Net</h2>
                     <p>Remember, in Guesshh, even if you are caught, you can still win if you guess the secret word. Use the entire game to gather clues. If they catch you, piece together the hints and steal the victory!</p>
+                    <p>Want to try these tricks on a whole room? Read <Link href="/blog/how-to-host-game-night">how to host a game night</Link> to set up an evening built around a few spy rounds, or pick a warm-up from our <Link href="/party-games-for-groups">party games for groups</Link> list.</p>
                     <h2>Keep Reading</h2>
                     <ul>
                         <li><Link href="/how-to-play">How to play Guesshh</Link></li>

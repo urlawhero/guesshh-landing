@@ -27,6 +27,22 @@ const faqs = [
     q: "Can we play it over a call?",
     a: "Yes. Turn on the Description Phase so every player types a clue, then talk it through on Zoom, Discord or WhatsApp before voting.",
   },
+  {
+    q: "Is the impostor game free online?",
+    a: "Yes. Guesshh is free to play in the browser with no account. An optional Premium plan adds more than 1,000 words, but you can play full games without it.",
+  },
+  {
+    q: "Can I play an imposter game online with strangers?",
+    a: "Guesshh rooms are joined with a 6-letter code or QR code, so you play with whoever you share the code with. To play with new people, post the code in a Discord server, online community or group chat you are part of, and start a voice call so everyone can talk.",
+  },
+  {
+    q: "Can there be more than one impostor?",
+    a: "Yes. The host chooses the number of spies. One spy per three players is a good starting point, and larger groups can add more.",
+  },
+  {
+    q: "Do I need my own device?",
+    a: "Online, each player uses their own phone or computer. If you only have one phone, use pass-and-play: add player names and pass the device so each person can see their role privately.",
+  },
 ]
 
 export default function ImpostorGameOnlinePage() {
@@ -101,6 +117,57 @@ export default function ImpostorGameOnlinePage() {
         everyone is in the same room or the same call.
       </p>
 
+      <h2>Impostor Game Settings</h2>
+      <p>The host can tune each game to the group before starting:</p>
+      <ul>
+        <li>
+          <strong>Number of impostors:</strong> one spy for a small group, more for big rooms of up to 25 players.
+        </li>
+        <li>
+          <strong>Difficulty:</strong> in Standard mode the impostor sees nothing. In Easy Mode the impostor sees a hint,
+          which is useful for new players.
+        </li>
+        <li>
+          <strong>Discussion timer:</strong> anything from 1 to 10 minutes.
+        </li>
+        <li>
+          <strong>Categories:</strong> such as Food &amp; Drinks, Movies &amp; TV or Places &amp; Travel, or Random.
+        </li>
+        <li>
+          <strong>Description Phase:</strong> each player types a clue before the discussion, which suits video calls.
+        </li>
+      </ul>
+
+      <h2>Free Imposter Game Online: What You Get</h2>
+      <p>
+        You can play complete games of Guesshh for free, with no account and no download. The optional
+        Premium plan adds a larger word library of more than 1,000 words for groups that play often and want more
+        variety. Nothing about the impostor rules changes between free and Premium.
+      </p>
+
+      <h2>Playing With Friends, Communities or Strangers</h2>
+      <p>
+        Every Guesshh game happens in a room that people join with a code, so you decide who is in it. That makes it easy
+        to play with a fixed group of friends, and it also works for meeting new people:
+      </p>
+      <ul>
+        <li>
+          <strong>Discord servers and online communities:</strong> post the room code in a channel and start a voice
+          chat. Anyone who joins the call can join the game from their browser.
+        </li>
+        <li>
+          <strong>Group chats:</strong> drop the code in a WhatsApp or Telegram group and play whenever enough people are
+          around.
+        </li>
+        <li>
+          <strong>Events and meetups:</strong> show the QR code on a screen so everyone in the room can scan it.
+        </li>
+      </ul>
+      <p>
+        When you play with people you have just met, turn on the Description Phase. Typed clues give quieter players a
+        fair chance and keep the discussion from being dominated by whoever talks loudest.
+      </p>
+
       <h2>Tips for the Impostor</h2>
       <ul>
         <li>Listen first. Let two or three people answer before you say anything.</li>
@@ -115,6 +182,16 @@ export default function ImpostorGameOnlinePage() {
         <li>Ask questions that need a specific answer.</li>
         <li>Notice who answers a beat late or copies the last person.</li>
       </ul>
+
+      <h2>More Hidden-Role Games</h2>
+      <p>
+        If you want to compare the wider genre, read our guide to the{" "}
+        <a href="/online-social-deduction-game">online social deduction game</a> format, or our{" "}
+        <a href="/party-games-for-groups">party games for groups</a> list for ideas sorted by group size. For a spy
+        game that fits into an evening of other games, see{" "}
+        <a href="/blog/how-to-host-game-night">how to host a game night</a>. The full rules are in{" "}
+        <a href="/how-to-play">how to play Guesshh</a>.
+      </p>
 
       <p>
         <a href="https://play.guesshh.com" target="_blank" rel="noopener noreferrer">
