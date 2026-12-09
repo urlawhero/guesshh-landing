@@ -5,9 +5,28 @@ const PATH = "/io-games-to-play-with-friends"
 
 export const metadata: Metadata = {
   alternates: { canonical: PATH },
-  title: "IO Games to Play With Friends: Free Browser Picks",
+  title: "Best IO Games to Play With Friends (Free, Browser)",
   description:
-    "Instant browser games to play with friends: skribbl.io, Bonk.io, Agar.io party mode and more, plus a spy game for big groups. No downloads needed.",
+    "The best io games to play with friends in a browser: skribbl.io private rooms, Bonk.io, Agar.io and a free spy game for up to 25 players. Play now.",
+  openGraph: {
+    type: "website",
+    siteName: "Guesshh",
+    locale: "en_US",
+    url: "https://guesshh.com/io-games-to-play-with-friends",
+    title: "Best IO Games to Play With Friends (Free, Browser) | Guesshh",
+    description:
+      "The best io games to play with friends in a browser: skribbl.io private rooms, Bonk.io, Agar.io and a free spy game for up to 25 players. Play now.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@guesshh",
+    creator: "@guesshh",
+    title: "Best IO Games to Play With Friends (Free, Browser) | Guesshh",
+    description:
+      "The best io games to play with friends in a browser: skribbl.io private rooms, Bonk.io, Agar.io and a free spy game for up to 25 players. Play now.",
+    images: ["/og-image.png"],
+  },
 }
 
 const faqs = [
@@ -30,8 +49,8 @@ export default function IoGamesPage() {
     <SeoPageLayout
       path={PATH}
       faqs={faqs}
-      title="IO Games to Play With Friends"
-      subtitle="Instant multiplayer games you can start in a browser tab. No installs, no accounts, and a link or a code is all your friends need."
+      title="Best IO Games to Play With Friends"
+      subtitle="Fun multiplayer io games you can start in a browser tab. No installs, no accounts, and a room link or code is all your friends need."
       related={[
         { label: "Games to Play With Friends", href: "/seo/en/games-to-play-with-friends" },
         { label: "Online Social Deduction Game", href: "/online-social-deduction-game" },

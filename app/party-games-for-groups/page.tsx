@@ -2,22 +2,35 @@ import type { Metadata } from "next"
 import { SeoPageLayout } from "@/components/seo-page-layout"
 
 export const metadata: Metadata = {
-  title: "Best Party Games for Groups of 3–25 Players",
+  title: "Party Games for Groups: Free Online Group Games",
   description:
-    "Looking for the best party games for large groups? Discover free online and in-person options for 3 to 25 players, including Guesshh - the instant no-download party game.",
+    "Group games online and in person for 3 to 25 players, from Codenames to Mafia, plus Guesshh: a free online party game with no download. Start playing now.",
   alternates: { canonical: "/party-games-for-groups" },
   openGraph: {
-    title: "Best Party Games for Groups of 3–25 Players | Guesshh",
-    description:
-      "The best party games for 3 to 25 players - online and in-person. No downloads, no accounts. Just open a browser and play.",
+    type: "website",
+    siteName: "Guesshh",
+    locale: "en_US",
     url: "https://guesshh.com/party-games-for-groups",
+    title: "Party Games for Groups: Free Online Group Games | Guesshh",
+    description:
+      "Group games online and in person for 3 to 25 players, from Codenames to Mafia, plus Guesshh: a free online party game with no download. Start playing now.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@guesshh",
+    creator: "@guesshh",
+    title: "Party Games for Groups: Free Online Group Games | Guesshh",
+    description:
+      "Group games online and in person for 3 to 25 players, from Codenames to Mafia, plus Guesshh: a free online party game with no download. Start playing now.",
+    images: ["/og-image.png"],
   },
 }
 
 export default function PartyGamesForGroupsPage() {
   return (
     <SeoPageLayout
-      title="Best Party Games for Groups of 3–25 Players"
+      title="Party Games for Groups: Best Online Group Games for 3–25 Players"
       description="Whether you're at a house party, a family gathering, or a team meetup, these games work for any group size - including one that runs entirely in your browser."
     >
       <h2>Why Group Party Games Are Hard to Get Right</h2>

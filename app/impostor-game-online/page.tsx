@@ -5,9 +5,28 @@ const PATH = "/impostor-game-online"
 
 export const metadata: Metadata = {
   alternates: { canonical: PATH },
-  title: "Impostor Game Online: Play Free With Friends (No App)",
+  title: "Impostor Game Online: Free, No App, 3–25 Players",
   description:
-    "Play an impostor game online in your browser. One player is the impostor, everyone else knows the word. Free, 3-25 players, no download or account.",
+    "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+  openGraph: {
+    type: "website",
+    siteName: "Guesshh",
+    locale: "en_US",
+    url: "https://guesshh.com/impostor-game-online",
+    title: "Impostor Game Online: Free, No App, 3–25 Players | Guesshh",
+    description:
+      "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@guesshh",
+    creator: "@guesshh",
+    title: "Impostor Game Online: Free, No App, 3–25 Players | Guesshh",
+    description:
+      "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+    images: ["/og-image.png"],
+  },
 }
 
 const faqs = [
@@ -34,7 +53,7 @@ export default function ImpostorGameOnlinePage() {
     <SeoPageLayout
       path={PATH}
       faqs={faqs}
-      title="Impostor Game Online: Free, in Your Browser"
+      title="Impostor Game Online: Free, No Download, No App"
       subtitle="One player is the impostor. Everyone else knows the secret word. Ask questions, spot the bluff and vote them out. No download, no account."
       related={[
         { label: "Online Social Deduction Game", href: "/online-social-deduction-game" },

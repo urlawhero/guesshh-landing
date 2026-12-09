@@ -6,9 +6,28 @@ const PATH = "/games-like-spyfall"
 
 export const metadata: Metadata = {
   alternates: { canonical: PATH },
-  title: "Games Like Spyfall: 8 Free Online Alternatives",
+  title: "Games Like Spyfall: 8 Best Spy & Hidden-Role Games",
   description:
-    "Looking for games like Spyfall? 8 hidden-role and spy games to play with friends, from Guesshh (in your browser) to The Chameleon and Insider.",
+    "Looking for games like Spyfall? Compare 8 spy and hidden-role games, from The Chameleon to Among Us, then play Guesshh free in your browser in seconds.",
+  openGraph: {
+    type: "website",
+    siteName: "Guesshh",
+    locale: "en_US",
+    url: "https://guesshh.com/games-like-spyfall",
+    title: "Games Like Spyfall: 8 Best Spy & Hidden-Role Games | Guesshh",
+    description:
+      "Looking for games like Spyfall? Compare 8 spy and hidden-role games, from The Chameleon to Among Us, then play Guesshh free in your browser in seconds.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@guesshh",
+    creator: "@guesshh",
+    title: "Games Like Spyfall: 8 Best Spy & Hidden-Role Games | Guesshh",
+    description:
+      "Looking for games like Spyfall? Compare 8 spy and hidden-role games, from The Chameleon to Among Us, then play Guesshh free in your browser in seconds.",
+    images: ["/og-image.png"],
+  },
 }
 
 const faqs = [
@@ -51,7 +70,7 @@ export default function GamesLikeSpyfallPage() {
     <SeoPageLayout
       path={PATH}
       faqs={faqs}
-      title="Games Like Spyfall: 8 Free Online Alternatives"
+      title="Games Like Spyfall: 8 Best Spy & Hidden-Role Games"
       subtitle="Spyfall made the spy format famous. These games give you the same bluffing and accusations, and several run right in your browser."
       related={[
         { label: "Guesshh vs Spyfall", href: "/seo/en/spyfall-alternative" },

@@ -45,7 +45,7 @@ export function Hero() {
             </h1>
             
             <p className="text-lg md:text-xl text-slate-400 mb-8 leading-relaxed">
-              The ultimate multiplayer social deduction party game. Bluff, question, and outsmart your friends - no downloads, no accounts, just instant fun for up to 25 players.
+              Guesshh is the free online spy party game: one player is the secret spy. Bluff, question, and outsmart your friends - no downloads, no accounts, just instant fun for 3 to 25 players.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">

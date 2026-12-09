@@ -18,11 +18,11 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Guesshh: Free Online Spy Game to Play With Friends",
+    default: "Guesshh (Guess-hh): Free Online Spy Party Game",
     template: "%s | Guesshh",
   },
   description:
-    "Guesshh is a free online social deduction game. Find the spy among your friends in your browser: 3-25 players, no download, no account.",
+    'Guesshh (say "guess-hh") is the free online spy party game: one secret spy, everyone else knows the word. 3-25 players, no download. Play in your browser.',
   keywords: [
     "social deduction game",
     "impostor game",
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Guesshh",
-    title: "Guesshh | Find the Impostor in this Free Party Game",
+    title: "Guesshh (Guess-hh): Free Online Spy Party Game",
     description:
-      "Gather your friends, ask questions, and find the hidden spy or impostor. Free browser-based social deduction game for 3-25 players. No account required.",
+      'Guesshh (say "guess-hh") is the free online spy party game: one secret spy, everyone else knows the word. 3-25 players, no download. Play in your browser.',
     url: "https://guesshh.com",
     locale: "en_US",
     images: [
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     site: "@guesshh",
     creator: "@guesshh",
-    title: "Guesshh | Free Multiplayer Party Game",
+    title: "Guesshh (Guess-hh): Free Online Spy Party Game",
     description:
-      "Can you find the impostor before they escape? Instant browser play for 3-25 players.",
+      'Guesshh (say "guess-hh") is the free online spy party game: one secret spy, everyone else knows the word. 3-25 players, no download. Play in your browser.',
     images: ["/og-image.png"],
   },
   appleWebApp: {

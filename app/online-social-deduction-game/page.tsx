@@ -5,9 +5,28 @@ const PATH = "/online-social-deduction-game"
 
 export const metadata: Metadata = {
   alternates: { canonical: PATH },
-  title: "Online Social Deduction Game: Play Free With Friends",
+  title: "Online Social Deduction Game: Free, 3–25 Players",
   description:
-    "Play a free online social deduction game in your browser. One spy hides among your friends: ask questions, bluff, vote. 3-25 players, no download.",
+    "Play a free online social deduction game in your browser: one secret spy hides among friends. Ask, bluff and vote. 3–25 players, no download. Play now.",
+  openGraph: {
+    type: "website",
+    siteName: "Guesshh",
+    locale: "en_US",
+    url: "https://guesshh.com/online-social-deduction-game",
+    title: "Online Social Deduction Game: Free, 3–25 Players | Guesshh",
+    description:
+      "Play a free online social deduction game in your browser: one secret spy hides among friends. Ask, bluff and vote. 3–25 players, no download. Play now.",
+    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@guesshh",
+    creator: "@guesshh",
+    title: "Online Social Deduction Game: Free, 3–25 Players | Guesshh",
+    description:
+      "Play a free online social deduction game in your browser: one secret spy hides among friends. Ask, bluff and vote. 3–25 players, no download. Play now.",
+    images: ["/og-image.png"],
+  },
 }
 
 const faqs = [
@@ -38,7 +57,7 @@ export default function OnlineSocialDeductionGamePage() {
     <SeoPageLayout
       path={PATH}
       faqs={faqs}
-      title="Online Social Deduction Game for 3-25 Players"
+      title="Online Social Deduction Game: Free for 3–25 Players"
       subtitle="Bluff your way to victory or interrogate your friends to uncover the truth. The classic hidden-role experience, modernised for your phone."
       related={[
         { label: "Games Like Spyfall", href: "/games-like-spyfall" },
