@@ -6,34 +6,38 @@ const PATH = "/impostor-game-online"
 
 export const metadata: Metadata = {
   alternates: { canonical: PATH },
-  title: "Impostor Game Online: Free, No App, 3–25 Players",
+  title: "Imposter Game Online: Free to Play With Friends, No App",
   description:
-    "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+    "Play a free imposter game online with friends: everyone gets the secret word except the imposter. Ask questions, bluff, vote. 3–25 players, no app, no sign-up.",
   openGraph: {
     type: "website",
     siteName: "Guesshh",
     locale: "en_US",
     url: "https://guesshh.com/impostor-game-online",
-    title: "Impostor Game Online: Free, No App, 3–25 Players | Guesshh",
+    title: "Imposter Game Online: Free to Play With Friends, No App | Guesshh",
     description:
-      "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+      "Play a free imposter game online with friends: everyone gets the secret word except the imposter. Ask questions, bluff, vote. 3–25 players, no app, no sign-up.",
     images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Guesshh – Social Deduction Party Game" }],
   },
   twitter: {
     card: "summary_large_image",
     site: "@guesshh",
     creator: "@guesshh",
-    title: "Impostor Game Online: Free, No App, 3–25 Players | Guesshh",
+    title: "Imposter Game Online: Free to Play With Friends, No App | Guesshh",
     description:
-      "Play a free impostor (imposter) game online with friends: one player does not know the secret word. Ask, bluff, vote. 3–25 players, no download. Play now.",
+      "Play a free imposter game online with friends: everyone gets the secret word except the imposter. Ask questions, bluff, vote. 3–25 players, no app, no sign-up.",
     images: ["/og-image.png"],
   },
 }
 
 const faqs = [
   {
-    q: "Is there an impostor game I can play in the browser?",
-    a: "Yes. In Guesshh one player is the impostor (called the spy) and does not know the secret word. Everyone else does. It is free, needs no download or account, and runs in any modern browser.",
+    q: "Is there a free imposter game I can play online with friends?",
+    a: "Yes. In Guesshh one player is the imposter (the game calls them the spy) and does not know the secret word. Everyone else does. It is free to play, needs no download or account, and runs in any modern browser on phones and computers.",
+  },
+  {
+    q: "What are the rules of the imposter game?",
+    a: "Everyone except the imposter sees the same secret word. Players take turns asking each other questions about it, then everyone votes for the player they think is the imposter. If the imposter is voted out and cannot guess the word, the group wins. If the group votes out the wrong person, or the caught imposter guesses the word, the imposter wins.",
   },
   {
     q: "How is it different from Among Us?",
@@ -48,8 +52,8 @@ const faqs = [
     a: "Yes. Turn on the Description Phase so every player types a clue, then talk it through on Zoom, Discord or WhatsApp before voting.",
   },
   {
-    q: "Is the impostor game free online?",
-    a: "Yes. Guesshh is free to play in the browser with no account. An optional Premium plan adds more than 1,000 words, but you can play full games without it.",
+    q: "Is the imposter game free online?",
+    a: "Yes. Guesshh is free to play in the browser with no account. Free games use three categories: Food & Drinks, Movies & TV and Everyday Objects. An optional Premium pass unlocks all 17 categories and 1,390 words, but you never need it to play full games.",
   },
   {
     q: "Can I play an imposter game online with strangers?",
@@ -58,6 +62,14 @@ const faqs = [
   {
     q: "Can there be more than one impostor?",
     a: "Yes. The host chooses the number of spies. One spy per three players is a good starting point, and larger groups can add more.",
+  },
+  {
+    q: "Is it spelled imposter or impostor?",
+    a: "Both are correct English spellings of the same word. Imposter is the more common spelling in searches and in Among Us, and impostor is the older dictionary form. The game is the same either way.",
+  },
+  {
+    q: "What words can the imposter get?",
+    a: "The secret word comes from the category the host picks, for example Food & Drinks, Movies & TV, Places & Travel, Animals or 80s & 90s Nostalgia. Every word is available in English, Greek, German, French, Italian and Spanish, and the host picks the language for the room.",
   },
   {
     q: "Do I need my own device?",
@@ -70,8 +82,8 @@ export default function ImpostorGameOnlinePage() {
     <SeoPageLayout
       path={PATH}
       faqs={faqs}
-      title="Impostor Game Online: Free, No Download, No App"
-      subtitle="One player is the impostor. Everyone else knows the secret word. Ask questions, spot the bluff and vote them out. No download, no account."
+      title="Imposter Game Online: Free to Play With Friends"
+      subtitle="One player is the imposter. Everyone else knows the secret word. Ask questions, spot the bluff and vote them out. 3 to 25 players, in the browser, no account."
       related={[
         { label: "Online Social Deduction Game", href: "/online-social-deduction-game" },
         { label: "Games Like Spyfall", href: "/games-like-spyfall" },
@@ -86,6 +98,15 @@ export default function ImpostorGameOnlinePage() {
         the need for a game master.
       </p>
 
+      <h2>Imposter Game Rules in 30 Seconds</h2>
+      <ol>
+        <li>Everyone gets the same secret word, except the imposter, who only learns that they are the imposter.</li>
+        <li>Going around the group, each player asks someone a question about the word.</li>
+        <li>Answers have to prove you know the word without making it obvious, because the imposter is listening.</li>
+        <li>When the timer runs out, everyone votes for the player they think is the imposter.</li>
+        <li>If the imposter is caught, they get one guess at the word. A correct guess still wins the round.</li>
+      </ol>
+
       <h2>Play It in Your Browser</h2>
       <p>
         Guesshh turns the idea into a short, loud party game. One person opens a room and shares a 6-letter code or QR
@@ -99,6 +120,37 @@ export default function ImpostorGameOnlinePage() {
         <li>Vote for the player you think is the impostor.</li>
         <li>If the impostor is caught, they still win if they guess the word correctly.</li>
       </ol>
+
+      <h2>An Example Round</h2>
+      <p>
+        Five friends start a room and pick Food &amp; Drinks. Four of them see the word <strong>Pizza</strong>. Sam sees
+        &ldquo;You are the Spy!&rdquo;.
+      </p>
+      <ul>
+        <li><strong>Ana asks Ben:</strong> &ldquo;When would you have this?&rdquo; Ben: &ldquo;Friday night, with a film.&rdquo;</li>
+        <li><strong>Ben asks Sam:</strong> &ldquo;Would you share it?&rdquo; Sam, who has no idea: &ldquo;Depends how hungry I am.&rdquo;</li>
+        <li><strong>Sam asks Cleo:</strong> &ldquo;Sweet or savoury?&rdquo; Cleo: &ldquo;Savoury, unless you count pineapple.&rdquo;</li>
+        <li><strong>Cleo asks Dev:</strong> &ldquo;How does it arrive?&rdquo; Dev: &ldquo;In a flat box.&rdquo;</li>
+      </ul>
+      <p>
+        Sam&rsquo;s answer was the only one that could fit almost any food, so the group votes for Sam. Sam has been
+        listening, though: Friday night, pineapple, a flat box. Sam guesses <strong>pizza</strong> and steals the round.
+        That last guess is what keeps every round tense until the very end.
+      </p>
+
+      <h2>Good Questions to Ask</h2>
+      <p>The best questions force an answer that only someone who knows the word could give quickly:</p>
+      <ul>
+        <li>&ldquo;Where would you find it?&rdquo;</li>
+        <li>&ldquo;What would you do right before using it?&rdquo;</li>
+        <li>&ldquo;Who would love it, and who would hate it?&rdquo;</li>
+        <li>&ldquo;Is it bigger than a shoebox?&rdquo;</li>
+        <li>&ldquo;What is the worst thing about it?&rdquo;</li>
+      </ul>
+      <p>
+        Avoid yes-or-no questions early on. They give the imposter a free answer that sounds just as convincing as
+        everyone else&rsquo;s.
+      </p>
 
       <h2>Guesshh vs Among Us</h2>
       <table>
@@ -160,9 +212,20 @@ export default function ImpostorGameOnlinePage() {
 
       <h2>Free Imposter Game Online: What You Get</h2>
       <p>
-        You can play complete games of Guesshh for free, with no account and no download. The optional
-        Premium plan adds a larger word library of more than 1,000 words for groups that play often and want more
-        variety.
+        You can play complete games of Guesshh for free, with no account and no download. Free games use three
+        categories: <strong>Food &amp; Drinks</strong>, <strong>Movies &amp; TV</strong> and{" "}
+        <strong>Everyday Objects</strong>. Every setting, from the number of imposters to the Description Phase, works
+        in free games.
+      </p>
+      <p>
+        An optional Premium pass unlocks all 17 categories, 1,390 words and Random mode, from &euro;2.99 for three days,
+        which suits a one-off party. The Premium categories are Animals, Places &amp; Travel, Couples &amp;
+        Relationships, Pop Culture, Sports, Brands, Technology, Jobs &amp; Professions, 80s &amp; 90s Nostalgia,
+        Celebrities, Music, Video Games, Greek Life and Night Mode, which is for adults.
+      </p>
+      <p>
+        Every word comes in six languages: English, Greek, German, French, Italian and Spanish. The host picks the
+        language for the room.
       </p>
 
       <h2>Playing With Friends, Communities or Strangers</h2>
