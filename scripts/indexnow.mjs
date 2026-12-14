@@ -11,7 +11,9 @@
  * A page file (app/<route>/page.tsx) maps to its URL. A change to anything shared
  * (components, layout, styles, lib, ...) can alter every page, so it submits them all.
  * Repo-only files (scripts, workflows, lockfiles, docs) submit nothing.
- * Only URLs listed in the live sitemap are ever sent.
+ * Only URLs listed in the sitemap (app/sitemap.ts) are ever sent. The list is read from
+ * the source, not https://guesshh.com/sitemap.xml: Cloudflare answers 403 to GitHub's
+ * runners, so the live site can't be fetched from CI.
  *
  * The key is not a secret: IndexNow verifies ownership by fetching the key file
  * from the site, public/<KEY>.txt.
@@ -48,11 +50,11 @@ if (!all && !changedFile) {
   process.exit(2);
 }
 
-async function sitemapUrls() {
-  const res = await fetch(`${ORIGIN}/sitemap.xml`, { headers: { "cache-control": "no-cache" } });
-  if (!res.ok) throw new Error(`sitemap.xml returned ${res.status}`);
-  const xml = await res.text();
-  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/\/$/, "") || ORIGIN);
+function sitemapUrls() {
+  const src = fs.readFileSync(new URL("../app/sitemap.ts", import.meta.url), "utf8");
+  const urls = [...src.matchAll(/url:\s*`\$\{baseUrl\}([^`]*)`/g)].map((m) => `${ORIGIN}${m[1]}`.replace(/\/$/, ""));
+  if (urls.length === 0) throw new Error("No URLs found in app/sitemap.ts (expected url: `${baseUrl}/...` entries)");
+  return [...new Set(urls)];
 }
 
 // app/page.tsx -> https://guesshh.com, app/blog/x/page.tsx -> https://guesshh.com/blog/x
@@ -79,7 +81,7 @@ function selectUrls(changedFiles, known) {
 }
 
 async function main() {
-  const known = await sitemapUrls();
+  const known = sitemapUrls();
   let urls;
   let reason;
   if (all) {
@@ -94,10 +96,15 @@ async function main() {
   urls.forEach((u) => console.log(`  ${u}`));
   if (urls.length === 0 || dryRun) return;
 
-  // IndexNow rejects submissions whose key file is missing or different.
-  const keyRes = await fetch(KEY_LOCATION, { headers: { "cache-control": "no-cache" } });
-  const keyText = keyRes.ok ? (await keyRes.text()).trim() : "";
-  if (keyText !== KEY) throw new Error(`Key file ${KEY_LOCATION} is not live (HTTP ${keyRes.status})`);
+  // IndexNow rejects submissions whose key file is missing or different. Catch a wrong
+  // key here; a 403 is just Cloudflare blocking this machine, and IndexNow checks itself.
+  const keyRes = await fetch(KEY_LOCATION, { headers: { "cache-control": "no-cache" } }).catch(() => null);
+  if (keyRes?.ok) {
+    const keyText = (await keyRes.text()).trim();
+    if (keyText !== KEY) throw new Error(`Key file ${KEY_LOCATION} does not contain the key`);
+  } else {
+    console.warn(`Could not check ${KEY_LOCATION} from here (HTTP ${keyRes?.status ?? "error"}); submitting anyway.`);
+  }
 
   const res = await fetch(ENDPOINT, {
     method: "POST",
