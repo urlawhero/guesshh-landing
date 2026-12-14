@@ -52,6 +52,7 @@ function resendLandingPageView(landing: { href: string; referrer: string; title:
   const gtag = (window as Window & { gtag?: (...args: unknown[]) => void }).gtag
   if (typeof gtag !== "function") return
   gtag("event", "page_view", {
+    send_to: "G-MFDCQ8G654",
     page_location: landing.href,
     page_referrer: landing.referrer,
     page_title: landing.title,
@@ -59,6 +60,7 @@ function resendLandingPageView(landing: { href: string; referrer: string; title:
   // If the visitor already moved to another page before accepting, record the current page too.
   if (window.location.href !== landing.href) {
     gtag("event", "page_view", {
+      send_to: "G-MFDCQ8G654",
       page_location: window.location.href,
       page_referrer: landing.href,
       page_title: document.title,
