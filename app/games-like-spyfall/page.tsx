@@ -1,3 +1,4 @@
+import Link from "next/link"
 import SeoPageLayout from "@/components/SeoPageLayout"
 import type { Metadata } from "next"
 import { JsonLd } from "@/components/json-ld"
@@ -210,6 +211,10 @@ export default function GamesLikeSpyfallPage() {
         group votes. Different from Spyfall: one clue each instead of open questioning, so rounds are fast and the
         chameleon can still win by guessing the word.
       </p>
+      <p>
+        Want a Chameleon-style round without the box? See{" "}
+        <Link href="/chameleon-game-online">how to play a Chameleon-style game online</Link>.
+      </p>
 
       <h3>3. Insider</h3>
       <p>
@@ -231,6 +236,10 @@ export default function GamesLikeSpyfallPage() {
         Most players get one word and the spy gets a similar but different one, such as two related foods. Players
         describe their word in turn and vote someone out. Different from Spyfall: in many versions the spy does not
         know they are the spy at first, so everyone has to read the others carefully.
+      </p>
+      <p>
+        For rules, word pairs and how to play it in the browser, read{" "}
+        <Link href="/undercover-game-online">Undercover game online</Link>.
       </p>
 
       <h3>5. Fakin&rsquo; It (Jackbox)</h3>

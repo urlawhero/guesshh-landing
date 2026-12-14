@@ -16,6 +16,8 @@ const siteLinks = [
   { label: "Online Social Deduction Game", href: "/online-social-deduction-game" },
   { label: "Games Like Spyfall", href: "/games-like-spyfall" },
   { label: "Impostor Game Online", href: "/impostor-game-online" },
+  { label: "Chameleon Game Online", href: "/chameleon-game-online" },
+  { label: "Undercover Game Online", href: "/undercover-game-online" },
   { label: "How to Play", href: "/how-to-play" },
   { label: "Party Games for Groups", href: "/party-games-for-groups" },
   { label: "IO Games to Play With Friends", href: "/io-games-to-play-with-friends" },

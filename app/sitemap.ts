@@ -65,6 +65,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
+      url: `${baseUrl}/chameleon-game-online`,
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/undercover-game-online`,
+      lastModified: new Date('2026-12-14'),
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/io-games-to-play-with-friends`,
       lastModified,
       changeFrequency: 'monthly',
