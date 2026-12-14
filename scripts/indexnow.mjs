@@ -1,0 +1,118 @@
+#!/usr/bin/env node
+/**
+ * Submit guesshh.com URLs to IndexNow (Bing, Yandex, Seznam, Naver... share submissions).
+ *
+ * Usage:
+ *   node scripts/indexnow.mjs --all                    every URL in the live sitemap
+ *   node scripts/indexnow.mjs --changed <file-list>    only pages whose files changed
+ *   node scripts/indexnow.mjs ... --dry-run            print what would be sent
+ *
+ * <file-list> is a text file of repo paths, one per line (git diff --name-only).
+ * A page file (app/<route>/page.tsx) maps to its URL. A change to anything shared
+ * (components, layout, styles, lib, ...) can alter every page, so it submits them all.
+ * Repo-only files (scripts, workflows, lockfiles, docs) submit nothing.
+ * Only URLs listed in the live sitemap are ever sent.
+ *
+ * The key is not a secret: IndexNow verifies ownership by fetching the key file
+ * from the site, public/<KEY>.txt.
+ */
+
+import fs from "node:fs";
+
+const HOST = "guesshh.com";
+const ORIGIN = `https://${HOST}`;
+const KEY = "e1cfdfc9350ae0cc6dd0d8705e15614f";
+const KEY_LOCATION = `${ORIGIN}/${KEY}.txt`;
+const ENDPOINT = "https://api.indexnow.org/indexnow";
+
+// Files that never change what the site serves.
+const IGNORED = [
+  /^scripts\//,
+  /^\.github\//,
+  /^README/i,
+  /\.md$/i,
+  /^package-lock\.json$/,
+  /^pnpm-lock\.yaml$/,
+  /^\.gitignore$/,
+  /^public\/[0-9a-f]{32}\.txt$/, // IndexNow key file
+];
+
+const args = process.argv.slice(2);
+const dryRun = args.includes("--dry-run");
+const all = args.includes("--all");
+const changedIdx = args.indexOf("--changed");
+const changedFile = changedIdx >= 0 ? args[changedIdx + 1] : null;
+
+if (!all && !changedFile) {
+  console.error("Usage: node scripts/indexnow.mjs --all | --changed <file-list> [--dry-run]");
+  process.exit(2);
+}
+
+async function sitemapUrls() {
+  const res = await fetch(`${ORIGIN}/sitemap.xml`, { headers: { "cache-control": "no-cache" } });
+  if (!res.ok) throw new Error(`sitemap.xml returned ${res.status}`);
+  const xml = await res.text();
+  return [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1].replace(/\/$/, "") || ORIGIN);
+}
+
+// app/page.tsx -> https://guesshh.com, app/blog/x/page.tsx -> https://guesshh.com/blog/x
+function pageUrl(file) {
+  const m = file.match(/^app\/(?:(.*)\/)?page\.(tsx|ts|jsx|js|mdx)$/);
+  if (!m) return null;
+  const route = (m[1] || "")
+    .split("/")
+    .filter((seg) => seg && !/^\(.*\)$/.test(seg)) // drop route groups like (marketing)
+    .join("/");
+  return route ? `${ORIGIN}/${route}` : ORIGIN;
+}
+
+function selectUrls(changedFiles, known) {
+  const relevant = changedFiles.filter((f) => f && !IGNORED.some((re) => re.test(f)));
+  if (relevant.length === 0) return { urls: [], reason: "no site files changed" };
+
+  const pages = relevant.map(pageUrl);
+  if (pages.some((u) => u === null)) {
+    const shared = relevant.filter((f, i) => pages[i] === null);
+    return { urls: known, reason: `shared files changed (${shared.slice(0, 5).join(", ")}${shared.length > 5 ? ", ..." : ""})` };
+  }
+  return { urls: [...new Set(pages)].filter((u) => known.includes(u)), reason: "changed pages" };
+}
+
+async function main() {
+  const known = await sitemapUrls();
+  let urls;
+  let reason;
+  if (all) {
+    urls = known;
+    reason = "--all";
+  } else {
+    const files = fs.readFileSync(changedFile, "utf8").split(/\r?\n/).map((s) => s.trim());
+    ({ urls, reason } = selectUrls(files, known));
+  }
+
+  console.log(`IndexNow: ${urls.length} URL(s), ${reason}`);
+  urls.forEach((u) => console.log(`  ${u}`));
+  if (urls.length === 0 || dryRun) return;
+
+  // IndexNow rejects submissions whose key file is missing or different.
+  const keyRes = await fetch(KEY_LOCATION, { headers: { "cache-control": "no-cache" } });
+  const keyText = keyRes.ok ? (await keyRes.text()).trim() : "";
+  if (keyText !== KEY) throw new Error(`Key file ${KEY_LOCATION} is not live (HTTP ${keyRes.status})`);
+
+  const res = await fetch(ENDPOINT, {
+    method: "POST",
+    headers: { "content-type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ host: HOST, key: KEY, keyLocation: KEY_LOCATION, urlList: urls }),
+  });
+  const body = await res.text();
+  // 200 = accepted, 202 = accepted, key validation pending.
+  if (res.status !== 200 && res.status !== 202) {
+    throw new Error(`IndexNow returned ${res.status}: ${body.slice(0, 300)}`);
+  }
+  console.log(`IndexNow accepted the submission (HTTP ${res.status}).`);
+}
+
+main().catch((err) => {
+  console.error(err.message || err);
+  process.exit(1);
+});

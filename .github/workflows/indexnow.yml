@@ -1,0 +1,68 @@
+# Tell Bing (and the other IndexNow engines) about changed pages once a production
+# deploy is live. Vercel reports each deploy to GitHub as a deployment; this runs when
+# that deployment succeeds, so the new pages are already being served.
+name: IndexNow
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      all:
+        description: "Submit every URL in the sitemap"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  deployments: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.deployment_status.state == 'success' &&
+       github.event.deployment.environment == 'Production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.deployment.sha || github.sha }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Find files changed since the previous production deploy
+        if: github.event_name == 'deployment_status'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.deployment.sha }}
+          DEPLOYMENT_ID: ${{ github.event.deployment.id }}
+        run: |
+          # Previous production deployment = the newest one older than this deployment.
+          PREV=$(gh api "repos/${{ github.repository }}/deployments?environment=Production&per_page=30" \
+            --jq "[.[] | select(.id < $DEPLOYMENT_ID and .sha != \"$SHA\")][0].sha // empty")
+          if [ -n "$PREV" ] && git cat-file -e "$PREV^{commit}" 2>/dev/null; then
+            echo "Diffing $PREV..$SHA"
+            git diff --name-only "$PREV" "$SHA" > changed.txt
+          else
+            echo "No previous production deploy found; diffing the last commit only"
+            git diff --name-only "$SHA~1" "$SHA" > changed.txt
+          fi
+          cat changed.txt
+
+      - name: Submit to IndexNow
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.all }}" = "true" ]; then
+            node scripts/indexnow.mjs --all
+          elif [ -f changed.txt ]; then
+            node scripts/indexnow.mjs --changed changed.txt
+          else
+            node scripts/indexnow.mjs --changed /dev/null
+          fi
