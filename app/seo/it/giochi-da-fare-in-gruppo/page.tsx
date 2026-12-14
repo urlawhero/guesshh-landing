@@ -70,6 +70,7 @@ export default function GiochiInGruppoPage() {
         { label: "Giochi per Amici (Español)", href: "/seo/es/juegos-para-jugar-con-amigos" },
         { label: "Jeux Entre Amis (Français)", href: "/seo/fr/jeux-entre-amis" },
         { label: "Partyspiele für Gruppen (Deutsch)", href: "/seo/de/partyspiele-fuer-gruppen" },
+        { label: "Παιχνίδια με Φίλους (Ελληνικά)", href: "/seo/el/paixnidia-me-filous" },
         { label: "Games to Play With Friends (English)", href: "/seo/en/games-to-play-with-friends" },
       ]}
     >
