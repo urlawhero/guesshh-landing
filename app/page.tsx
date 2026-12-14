@@ -96,7 +96,7 @@ const faqJsonLd = {
       name: "Is Guesshh free to play?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes \u2014 100% free. No account needed, no subscription, no hidden costs. Just open the link and play.",
+        text: "Yes. Guesshh is free to play, with no account and no download: just open the link and play. Free games use a starter set of categories and words. An optional Premium pass unlocks the full library of 1,390 words in 17 categories, from \u20ac2.99 for 3 days. You never need it to play.",
       },
     },
     {
