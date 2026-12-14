@@ -8,7 +8,7 @@ import { playUrl } from "@/lib/play-link"
 export const metadata: Metadata = {
   alternates: { canonical: "/blog/art-of-the-bluff" },
     title: "The Art of the Bluff: How to Win as the Spy",
-    description: "Master the secrets behind becoming an unstoppable spy in Guesshh.",
+    description: "How to bluff as the spy in Guesshh: answer questions with questions, blend into the middle, and use the final guess as your safety net. Three tips to win.",
 }
 
 export default function BlogPostPage() {
@@ -19,7 +19,7 @@ export default function BlogPostPage() {
                     "@context": "https://schema.org",
                     "@type": "BlogPosting",
                     headline: "The Art of the Bluff: How to Win as the Spy",
-                    description: "Master the secrets behind becoming an unstoppable spy in Guesshh.",
+                    description: "How to bluff as the spy in Guesshh: answer questions with questions, blend into the middle, and use the final guess as your safety net. Three tips to win.",
                     url: `${SITE_URL}/blog/art-of-the-bluff`,
                     mainEntityOfPage: `${SITE_URL}/blog/art-of-the-bluff`,
                     datePublished: "2026-03-05",
